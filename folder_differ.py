@@ -57,7 +57,7 @@ if __name__ == '__main__':
 	Path(sys.argv[3]).parent.mkdir(exist_ok=True, parents=True)
 	with open(sys.argv[3], 'w', encoding='utf-8') as fd:
 		fd.write(f'Comparing {sys.argv[1]} to {sys.argv[2]}\n')
-		fd.write(f'Original Filename\tOriginal Size (bytes)\tOriginal Hash\tUpdated Filename\tUpdated Size (bytes)\tUpdated Hash\tStatus\n')
+		fd.write(f'Original Filename\tOld Size\tOriginal Hash\tUpdated Filename\tNew Size\tUpdated Hash\tStatus\n')
 		dir1 = Path(sys.argv[1])
 		if not dir1.is_dir():
 			if dir1.is_file():
