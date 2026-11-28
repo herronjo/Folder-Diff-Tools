@@ -234,4 +234,4 @@ if __name__ == '__main__':
 			# Only log differences
 			if not (entry1 and entry2 and entry1.s256hash == entry2.s256hash and entry1.relative == entry2.relative):
 				fd.write(f'{entry1.relative if entry1 else ''}\t{entry1.size if entry1 else ''}\t{entry1.s256hash if entry1 else ''}\t{entry2.relative if entry2 else ''}\t{entry2.size if entry2 else ''}\t{entry2.s256hash if entry2 else ''}\t{modification}\n')
-			print(f'{color}{f}: {entry1.s256hash if entry1 else 'Not present'} -> {entry2.s256hash if entry2 else 'Not present'}: {modification}{Color.END}')
+			print(f'{color}{entry1.relative if entry1 else f}: {entry1.s256hash if entry1 else 'Not present'} -> {entry2.relative+': ' if (entry2 and entry1 and entry2.relative != entry1.relative) else ''}{entry2.s256hash if entry2 else 'Not present'}: {modification}{Color.END}')
